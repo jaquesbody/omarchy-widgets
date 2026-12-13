@@ -1652,6 +1652,7 @@ app "scribio" {
               let shift = dragIdx < 0 || dragTo == dragIdx ? 0 : (i > dragIdx && i <= dragTo ? -72 : (i < dragIdx && i >= dragTo ? 72 : 0))
               let rowDy = isDrag ? dragDy : (isDrop ? dropOffset : shift)
               Row {
+                fill: width
                 height: 64
                 gap: 8
                 padding: [10, 9]
@@ -1719,8 +1720,8 @@ app "scribio" {
                     }
                   } else {
                     Box {
-                      padding: [7, 6]
-                      radius: 8
+                      size: 30
+                      radius: 15
                       align: center
                       background: alpha(foreground, 0.06)
                       onTap: {
@@ -1729,7 +1730,7 @@ app "scribio" {
                         nameOpen = false
                         sheet = "doc"
                       }
-                      Text { font: roundFont; text: d.status == "making" ? "${round(100 * num(d.done, 0) / max(1, num(d.total, 0)))}%" : "run"; fontSize: 10; fontWeight: 600; color: d.status == "making" ? accent : dim; align: center }
+                      Text { font: roundFont; text: d.status == "making" ? "${round(100 * num(d.done, 0) / max(1, num(d.total, 0)))}%" : "run"; fontSize: 9; fontWeight: 700; color: d.status == "making" ? accent : dim; align: center; maxLines: 1 }
                     }
                   }
                   if d.status == "ready" {
